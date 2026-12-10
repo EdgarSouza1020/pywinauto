@@ -63,6 +63,11 @@ def main():
     automacao_flex.esperar(1)
                 
    
+   # ==============================
+   # Aqui precisa criar um loop
+   # Precisa repetir o processo abaixo de digitar o cód do produto
+   # E a quantidade, para cada item pendente do Vale Pallet.
+   # ==============================
 
     # Agora precisa preencher o cód. do produto
     # Também deve ser pego no PDF do Vale Pallet
@@ -80,7 +85,7 @@ def main():
     # Usei 2 hardcoded como placeholder
     print("Preenchendo quantidade")
     send_keys("2")
-    print(f"Esperando {automacao_flex.esperar} segundos")
+    print("Esperando 2 segundos")
     automacao_flex.esperar(2)
     
     send_keys("{ENTER}")
@@ -88,7 +93,38 @@ def main():
     
     send_keys("{ENTER}")
     automacao_flex.esperar(2)
+    
+    
+    # Depois de inserir todos os produtos, deve-se apertar
+    # Alt + E para abrir a nota e digitar o código do romaneio
+    print("Aperta Alt + E para inserir o código de romaneio na nota")
+    send_keys("%e")
+    automacao_flex.esperar(2)
+
+    # Aqui precisa preencher o código do romaneio.
+    # Utilizei hardcoded 183654 como placeholder
+    send_keys("183654")
+    automacao_flex.esperar(2)
+    
+    
+    print("Aperta Alt + f para fechar a janela de notas")
+    send_keys("%f")
+    automacao_flex.esperar(3)
+    
         
+    print("Confirma a gravação do documento")
+    send_keys("{ENTER}")
+    
+    print("Esperando 30s pra gerar o código de transação")
+    automacao_flex.esperar(30)
+    
+    print("Aperta Enter na janela da transação gerada")
+    send_keys("{ENTER}")
+    automacao_flex.esperar(10)
+    
+    
+    
+         
 
         
   
